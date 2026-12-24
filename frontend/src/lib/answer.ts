@@ -213,7 +213,8 @@ export function permalink(
       end !== start ? `:${end}` : ""
     }`;
   }
-  return `${repo.web_url}/blob/${repo.head_sha}/${file}#L${start}${
+  const blob = repo.forge === "gitea" ? "src/commit" : "blob";
+  return `${repo.web_url}/${blob}/${repo.head_sha}/${file}#L${start}${
     end !== start ? `-L${end}` : ""
   }`;
 }

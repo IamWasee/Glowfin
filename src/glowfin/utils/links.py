@@ -22,7 +22,7 @@ class Forge:
     """Where a repository is hosted: its web URL and the kind of forge (for link formats)."""
 
     web_url: str
-    kind: str  # "github" | "gitlab" | "bitbucket" | "other"
+    kind: str  # "github" | "gitlab" | "bitbucket" | "gitea" (also Forgejo) | "other"
     # The indexed folder's place in the checkout ("services/api/"), when a subfolder was indexed:
     # paths in the index are relative to that folder, links need them from the checkout's root.
     prefix: str = ""
@@ -57,6 +57,8 @@ def forge_kind(web_url: str) -> str:
         return "gitlab"
     if "bitbucket" in host:
         return "bitbucket"
+    if host == "codeberg.org" or "gitea" in host or "forgejo" in host:
+        return "gitea"  # Forgejo is a fork of Gitea and Codeberg runs it: same links
     return "other"
 
 
@@ -102,6 +104,8 @@ def permalink(forge: Forge, commit: str, path: str, start: int, end: int | None 
         lines = f"lines-{start}" if end == start else f"lines-{start}:{end}"
         return f"{forge.web_url}/src/{commit}/{file}#{lines}"
     lines = f"L{start}" if end == start else f"L{start}-L{end}"
+    if forge.kind == "gitea":
+        return f"{forge.web_url}/src/commit/{commit}/{file}#{lines}"
     return f"{forge.web_url}/blob/{commit}/{file}#{lines}"
 
 

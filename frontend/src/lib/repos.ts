@@ -73,6 +73,7 @@ export function commitUrl(
   const base = repo.web_url.replace(/\/+$/, "");
   switch (repo.forge) {
     case "github":
+    case "gitea":
       return `${base}/commit/${sha}`;
     case "gitlab":
       return `${base}/-/commit/${sha}`;

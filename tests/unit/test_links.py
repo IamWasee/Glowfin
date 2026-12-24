@@ -38,6 +38,29 @@ def test_permalinks_per_forge() -> None:
     assert permalink(bb, "abc", "a.py", 3, 5) == "https://bitbucket.org/t/r/src/abc/a.py#lines-3:5"
 
 
+@pytest.mark.parametrize(
+    ("web", "kind"),
+    [
+        ("https://codeberg.org/o/r", "gitea"),
+        ("https://gitea.com/o/r", "gitea"),
+        ("https://forgejo.example.org/o/r", "gitea"),
+        ("https://git.example.org/o/r", "other"),
+        # Only the host counts, not the owner or the repository's name.
+        ("https://github.com/go-gitea/gitea", "github"),
+        ("https://git.example.org/mirrors/forgejo", "other"),
+    ],
+)
+def test_gitea_and_forgejo_hosts(web: str, kind: str) -> None:
+    assert forge_kind(web) == kind
+
+
+def test_gitea_and_forgejo_permalinks() -> None:
+    web = "https://codeberg.org/o/r"
+    forge = Forge(web, forge_kind(web), "docs/")
+    assert permalink(forge, "abc", "a b.md", 1, 3) == f"{web}/src/commit/abc/docs/a%20b.md#L1-L3"
+    assert permalink(forge, "abc", "a.md", 3) == f"{web}/src/commit/abc/docs/a.md#L3"
+
+
 def test_editor_urls(tmp_path: Path) -> None:
     file = tmp_path / "x.py"
     # /home/me/x.py on Linux and macOS, /C:/Users/me/x.py on Windows

@@ -40,10 +40,11 @@ repo record (`201`).
 ### `GET /api/repos`
 
 List all repositories with their status and stats. Besides the stored record, each has
-`web_url` and `forge` (`github`, `gitlab`, `bitbucket` or `other`) when its `origin` remote is
-a web host, `progress` (the latest indexing event) while an indexing run is going on, also while
-a ready repository is still being embedded, and `vectors_pending`: how many chunks can't be
-searched by meaning yet (0 once embedding is complete).
+`web_url` and `forge` (`github`, `gitlab`, `bitbucket`, `gitea` for Gitea and Forgejo hosts such
+as Codeberg, or `other`) when its `origin` remote is a web host, `progress` (the latest indexing
+event) while an indexing run is going on, also while a ready repository is still being embedded,
+and `vectors_pending`: how many chunks can't be searched by meaning yet (0 once embedding is
+complete).
 
 ### `GET /api/repos/{id}`
 
